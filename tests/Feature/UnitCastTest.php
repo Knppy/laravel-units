@@ -72,7 +72,7 @@ it('normalizes decimal amounts returned by the database', function (): void {
 });
 
 it('uses the configured column suffixes', function (): void {
-    config()->set('units-laravel.columns', ['amount' => '_value', 'unit' => '_symbol']);
+    config()->set('laravel-units.columns', ['amount' => '_value', 'unit' => '_symbol']);
 
     $product = new Product(['weight' => '5 kg']);
 

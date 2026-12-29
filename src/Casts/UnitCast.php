@@ -76,7 +76,7 @@ class UnitCast implements CastsAttributes
 
     private static function suffix(string $column): string
     {
-        $suffix = config('units-laravel.columns.'.$column);
+        $suffix = config('laravel-units.columns.'.$column);
 
         return is_string($suffix) ? $suffix : '_'.$column;
     }
