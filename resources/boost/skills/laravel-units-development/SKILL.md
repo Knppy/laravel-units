@@ -1,19 +1,19 @@
 ---
-name: units-laravel-development
+name: laravel-units-development
 description: >
-  Configure and apply the Units For Laravel package in Laravel applications.
+  Configure and apply the Laravel Units package in Laravel applications.
 license: MIT
 metadata:
   author: Michael Beers
 ---
 
-# Units For Laravel
+# Laravel Units
 
-Use this skill when a Laravel application needs to integrate the Units For Laravel package.
+Use this skill when a Laravel application needs to integrate the Laravel Units package.
 
 ## Primary Goal
 
-- apply the `knppy/units-laravel` package's public API in the smallest correct way
+- apply the `knppy/laravel-units` package's public API in the smallest correct way
 
 ## Workflow
 
@@ -28,7 +28,7 @@ Use this skill when a Laravel application needs to integrate the Units For Larav
 - Models: cast with `Knppy\LaravelUnits\Casts\UnitCast::class` (`:ml` sets the unit for strings without one). Add the attribute to `$appends` and hide its two columns to serialize it.
 - Validation: `UnitRule::make()->in('kg', 'g')`, `->quantity(Quantity::Mass)`, `->fallback('kg')`, `->locale('nl')`.
 - Parsing and formatting: `LaravelUnits::parse()`, `format()`, `make()`, `convert()`; contracts `UnitParser`, `UnitFormatter`, `UnitConverter`, `UnitNames` resolve from the container.
-- Config in `config/units-laravel.php`: `locale`, `names`, `converter`, `grouping`, `columns`.
+- Config in `config/laravel-units.php`: `locale`, `names`, `converter`, `grouping`, `columns`.
 
 ## Rules, References, and Templates
 

@@ -88,7 +88,7 @@ class UnitRule implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! is_string($value) && ! is_int($value)) {
-            $fail('units-laravel::validation.unit')->translate();
+            $fail('laravel-units::validation.unit')->translate();
 
             return;
         }
@@ -96,13 +96,13 @@ class UnitRule implements ValidationRule
         try {
             $unit = app(LaravelUnits::class)->parse((string) $value, $this->fallbackSymbol, $this->locale);
         } catch (Exception|InvalidArgumentException) {
-            $fail('units-laravel::validation.unit')->translate();
+            $fail('laravel-units::validation.unit')->translate();
 
             return;
         }
 
         if ($unit->getScale() > $this->decimals) {
-            $fail($this->decimals === 0 ? 'units-laravel::validation.unit' : 'units-laravel::validation.unit_decimals')->translate(['decimals' => $this->decimals]);
+            $fail($this->decimals === 0 ? 'laravel-units::validation.unit' : 'laravel-units::validation.unit_decimals')->translate(['decimals' => $this->decimals]);
 
             return;
         }
@@ -110,7 +110,7 @@ class UnitRule implements ValidationRule
         $symbol = $unit->getUnitOfMeasurement()->getSymbol();
 
         if ($this->symbols !== null && ! in_array($symbol, $this->symbols, true)) {
-            $fail('units-laravel::validation.unit_in')->translate(['units' => implode(', ', $this->symbols)]);
+            $fail('laravel-units::validation.unit_in')->translate(['units' => implode(', ', $this->symbols)]);
 
             return;
         }
@@ -128,7 +128,7 @@ class UnitRule implements ValidationRule
         }
 
         if (! $matches) {
-            $fail('units-laravel::validation.unit_quantity')->translate(['quantity' => $this->quantity->value]);
+            $fail('laravel-units::validation.unit_quantity')->translate(['quantity' => $this->quantity->value]);
         }
     }
 }

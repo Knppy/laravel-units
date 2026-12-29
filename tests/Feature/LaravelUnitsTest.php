@@ -34,8 +34,8 @@ it('formats with the application locale', function (): void {
 });
 
 it('prefers the configured locale and grouping', function (): void {
-    config()->set('units-laravel.locale', 'nl');
-    config()->set('units-laravel.grouping', false);
+    config()->set('laravel-units.locale', 'nl');
+    config()->set('laravel-units.grouping', false);
 
     expect(LaravelUnits::format(LaravelUnits::make(1500, 'm')))->toBe('1500 meters');
 });
@@ -43,7 +43,7 @@ it('prefers the configured locale and grouping', function (): void {
 it('converts with the configured converter', function (): void {
     expect(LaravelUnits::convert(LaravelUnits::make(5, 'km'), 'm')->getAmount())->toBe('5000');
 
-    config()->set('units-laravel.converter', 'cooking');
+    config()->set('laravel-units.converter', 'cooking');
 
     expect(LaravelUnits::convert(LaravelUnits::make(1, 'tbsp'), 'tsp')->getAmount())->toBe('3')
         ->and(LaravelUnits::convert(LaravelUnits::make(1, 'lb'), 'oz', 'cooking')->getAmount())->toBe('16');
@@ -57,25 +57,25 @@ it('binds the contracts', function (): void {
 });
 
 it('resolves names and converters from the config', function (): void {
-    config()->set('units-laravel.names', 'cooking');
-    config()->set('units-laravel.converter', CookingUnitConverter::class);
+    config()->set('laravel-units.names', 'cooking');
+    config()->set('laravel-units.converter', CookingUnitConverter::class);
 
     expect(app(UnitNames::class))->toBeInstanceOf(CookingUnitNames::class)
         ->and(app(UnitConverter::class))->toBeInstanceOf(CookingUnitConverter::class);
 });
 
 it('rejects classes that do not implement the contract', function (): void {
-    config()->set('units-laravel.names', stdClass::class);
+    config()->set('laravel-units.names', stdClass::class);
 
     LaravelUnits::names();
 })->throws(InvalidArgumentException::class);
 
 it('converts with the metric kitchen when configured', function (): void {
-    config()->set('units-laravel.cooking', 'metric');
+    config()->set('laravel-units.cooking', 'metric');
 
     expect(LaravelUnits::convert(LaravelUnits::make('1.5', 'tbsp', 2), 'ml', 'cooking')->getAmount())->toBe('22.5');
 
-    config()->set('units-laravel.cooking', 'us');
+    config()->set('laravel-units.cooking', 'us');
 
     expect(LaravelUnits::convert(LaravelUnits::make(1, 'tbsp', 2), 'tsp', 'cooking')->getAmount())->toBe('3');
 });

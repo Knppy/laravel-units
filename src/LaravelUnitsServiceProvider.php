@@ -19,7 +19,7 @@ class LaravelUnitsServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/units-laravel.php', 'units-laravel');
+        $this->mergeConfigFrom(__DIR__.'/../config/laravel-units.php', 'laravel-units');
 
         $this->app->singleton(LaravelUnits::class);
 
@@ -34,7 +34,7 @@ class LaravelUnitsServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'units-laravel');
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'laravel-units');
 
         BlueprintMacros::register();
 
@@ -43,11 +43,11 @@ class LaravelUnitsServiceProvider extends ServiceProvider
         }
 
         $this->publishes([
-            __DIR__.'/../config/units-laravel.php' => config_path('units-laravel.php'),
-        ], ['units-laravel', 'units-laravel-config']);
+            __DIR__.'/../config/laravel-units.php' => config_path('laravel-units.php'),
+        ], ['laravel-units', 'laravel-units-config']);
 
         $this->publishes([
-            __DIR__.'/../resources/lang' => $this->app->langPath('vendor/units-laravel'),
-        ], ['units-laravel', 'units-laravel-lang']);
+            __DIR__.'/../resources/lang' => $this->app->langPath('vendor/laravel-units'),
+        ], ['laravel-units', 'laravel-units-lang']);
     }
 }

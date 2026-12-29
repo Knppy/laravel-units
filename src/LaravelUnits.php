@@ -120,7 +120,7 @@ class LaravelUnits
 
     private function config(string $key, mixed $default = null): mixed
     {
-        return $this->container->make('config')->get('units-laravel.'.$key, $default);
+        return $this->container->make('config')->get('laravel-units.'.$key, $default);
     }
 
     /**

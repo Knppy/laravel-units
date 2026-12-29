@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "knppy/units-laravel",
+    "name": "knppy/laravel-units",
     "description": "Laravel integration for knppy/units: Eloquent casts, validation, formatting and migration helpers.",
     "keywords": [
         "laravel",
         "knppy",
-        "units-laravel"
+        "laravel-units"
     ],
-    "homepage": "https://github.com/knppy/units-laravel",
+    "homepage": "https://github.com/knppy/laravel-units",
     "license": "MIT",
     "authors": [
         {
